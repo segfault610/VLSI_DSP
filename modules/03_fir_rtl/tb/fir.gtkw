@@ -1,0 +1,13 @@
+[*] GTKWave save file for Module 03 - shows input/output as analog traces
+[timestart] 0
+@28
+tb_fir.clk
+tb_fir.in_valid
+@8420
+tb_fir.x_in[11:0]
+@28
+tb_fir.out_valid
+@8420
+tb_fir.y_out[26:0]
+[pattern_trace] 1
+[pattern_trace] 0

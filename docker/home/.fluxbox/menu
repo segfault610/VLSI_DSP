@@ -1,0 +1,9 @@
+[begin] (NumPy to Silicon)
+  [exec] (Terminal)        {xterm -e bash -c "cd ~/work/numpy-to-silicon; exec bash"}
+  [exec] (xschem: 5a inverter)      {bash -c "cd ~/work/numpy-to-silicon/modules/05_cmos_circuits && xschem a_inverter/tb_inverter.sch"}
+  [exec] (xschem: 5b ripple adder)  {bash -c "cd ~/work/numpy-to-silicon/modules/05_cmos_circuits && xschem b_ripple_adder/tb_ripple_adder.sch"}
+  [exec] (xschem: 5c SC filter)     {bash -c "cd ~/work/numpy-to-silicon/modules/05_cmos_circuits && xschem c_sc_filter/tb_sc_filter.sch"}
+  [exec] (GTKWave: FIR waveform)    {bash -c "cd ~/work/numpy-to-silicon/modules/03_fir_rtl && gtkwave build/fir.vcd tb/fir.gtkw"}
+  [separator]
+  [restart] (Restart desktop)
+[end]

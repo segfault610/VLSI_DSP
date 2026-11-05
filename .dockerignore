@@ -1,0 +1,9 @@
+.git
+work
+**/simulations
+**/build
+**/.ipynb_checkpoints
+**/__pycache__
+*.vcd
+*.vvp
+*.log
