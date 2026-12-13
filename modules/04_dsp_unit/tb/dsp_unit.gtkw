@@ -1,0 +1,36 @@
+[dumpfile] "build/dsp_unit.vcd"
+[timestart] 0
+[size] 1500 800
+*-17.000000 0
+@28
+tb_dsp_unit.clk
+@24
+tb_dsp_unit.mode[1:0]
+@28
+tb_dsp_unit.in_valid
+@28
+tb_dsp_unit.ready
+@24
+tb_dsp_unit.dut.state[1:0]
+@24
+tb_dsp_unit.dut.k[4:0]
+@420
+tb_dsp_unit.dut.a_r[11:0]
+@420
+tb_dsp_unit.dut.b_r[11:0]
+@420
+tb_dsp_unit.dut.acc[28:0]
+@28
+tb_dsp_unit.out_valid
+@88420
+tb_dsp_unit.x_in[11:0]
+@20000
+-
+-
+-
+@88420
+tb_dsp_unit.y_out[11:0]
+@20000
+-
+-
+-

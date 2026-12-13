@@ -7,7 +7,7 @@
 *.raw
 *.log
 *.out
-!modules/03_fir_rtl/vectors/*
+!extras/03_fir_rtl/vectors/*
 
 # ---- python / jupyter ----
 __pycache__/
@@ -28,3 +28,6 @@ work/
 *.swp
 *~
 .DS_Store
+
+# ---- LibreLane run folders ----
+**/designs/runs/

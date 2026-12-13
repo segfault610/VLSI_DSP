@@ -3,7 +3,7 @@ sys.path.insert(0, sys.path[0])
 from schgen import Sch, fet
 
 import os
-M5 = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "modules", "05_cmos_circuits")
+M5 = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "extras", "05_cmos_circuits")
 INC_STD = "tcleval(.include $::SKYWATER_STDCELLS/sky130_fd_sc_hd.spice)"
 
 # ---------------------------------------------------------------- a) inverter

@@ -1,6 +1,6 @@
-# Module 00 — Setup  ⏱ 15 min (do steps 1–2 **before** the workshop!)
+# Module 00 — Setup  ⏱ 10 min (do steps 1–2 **before** the workshop!)
 
-Everything (Python, Jupyter, Verilog simulators, Yosys, xschem, ngspice, the sky130 PDK) is in **one Docker image**. You only need Docker and a browser.
+Everything (Python, Jupyter, Verilog simulators, Yosys, xschem, ngspice, LibreLane, KLayout, the sky130 PDK) is in **one Docker image**. You only need Docker and a browser.
 
 ## 1. Install Docker
 | OS | what to install |
@@ -9,9 +9,9 @@ Everything (Python, Jupyter, Verilog simulators, Yosys, xschem, ngspice, the sky
 | **macOS** (Intel or Apple Silicon) | [Docker Desktop for Mac](https://docs.docker.com/desktop/setup/install/mac-install/). On Apple Silicon also enable *Settings → General → "Use Rosetta for x86_64/amd64 emulation"*. |
 | **Linux** | Docker Engine: `curl -fsSL https://get.docker.com \| sh` then `sudo usermod -aG docker $USER` and log out/in. |
 
-Needs ~4 GB free disk and 4 GB RAM (8 GB recommended).
+Needs ~6 GB free disk and 4 GB RAM (8 GB recommended).
 
-## 2. Download the workshop image (~1.5 GB, please do this at home on good Wi-Fi)
+## 2. Download the workshop image (1.2 GB download, 3.7 GB on disk; please do this at home on good Wi-Fi)
 ```bash
 docker pull segfault610/numpy-to-silicon:latest
 ```
@@ -36,10 +36,10 @@ docker run -it --rm --name numpy-to-silicon -p 127.0.0.1:8888:8888 -p 127.0.0.1:
 ## 4. Open the two browser tabs
 | tab | URL | used for |
 |---|---|---|
-| **JupyterLab** | http://localhost:8888 | notebooks, terminals, file editor (Modules 01–05) |
-| **Desktop** | http://localhost:6080/vnc.html?autoconnect=1&resize=remote | xschem, GTKWave, ngspice plots (Modules 03–05) |
+| **JupyterLab** | http://localhost:8888 | notebooks, terminals, file editor (all modules) |
+| **Desktop** | http://localhost:6080/vnc.html?autoconnect=1&resize=remote | xschem, GTKWave, KLayout, ngspice plots (Modules 02–06) |
 
-On the desktop, **right-click** for a menu with shortcuts to every schematic and waveform.
+On the desktop, **right-click** for a menu with shortcuts to every schematic, waveform and layout.
 Graphical programs started from a JupyterLab terminal (e.g. `xschem`, `gtkwave`) also appear on the desktop tab.
 
 ## 5. Smoke test
@@ -47,11 +47,12 @@ In JupyterLab: *File → New → Terminal*, then:
 ```bash
 bash ~/work/numpy-to-silicon/scripts/smoke_test.sh
 ```
-You should see **"All 12 checks passed"**. If not, post the output in the workshop chat.
+You should see **"All 20 checks passed"** (takes about 1 minute). If not, post the output in the workshop chat.
 
 ## Stop / restart
 * Stop: `Ctrl+C` in the terminal where you ran `docker run` (or `docker stop numpy-to-silicon`).
 * Restart: run the same `docker run` command again from the same folder. Your files are still in `work/numpy-to-silicon`.
+* New image version: your old folder is kept as `work/numpy-to-silicon-old-<date>` and a fresh copy is made.
 * Start over completely: delete `work/numpy-to-silicon`; a fresh copy is made on the next start.
 
 ## Troubleshooting

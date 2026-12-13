@@ -1,55 +1,51 @@
 # NumPy to Silicon 🔬 → 🧮 → ⚡
-**An IEEE SPS hands-on workshop on VLSI for DSP** · ~3 h 50 min · bring a laptop with Docker
+**An IEEE SPS hands-on workshop on VLSI for DSP** · 3 hours · bring a laptop with Docker
 
-Take one FIR filter all the way from a Python idea to logic gates and transistors:
+Start with filters in NumPy, draw them as circuits, build a MAC unit in Verilog, and turn it into a chip layout:
 
 ```
-  idea (NumPy)  →  fixed point  →  Verilog RTL  →  sky130 logic gates  →  CMOS transistors
-   Module 01        Module 02       Module 03         Module 04             Module 05
+                         ┌─►  RC filters in xschem (sky130)                      Module 02
+  NumPy + DSP basics  ───┤
+      Module 01          └─►  MAC unit ─► DSP unit ─► chip layout (GDS)          Modules 03, 04, 05
+                                  └─────► Kalman filter ─┘                       Module 06
 ```
 
-| # | module | you will… | tools | time |
+| # | module | you will… | tools | min |
 |---|--------|-----------|-------|------|
-| 00 | [Setup](modules/00_setup/README.md) | start the container, run the smoke test | Docker | 15 min |
-| 01 | [DSP fundamentals](modules/01_dsp_fundamentals/) | sampling, aliasing, **convolution**, **DFT/FFT**, windows, FIR design | Jupyter | 50 min |
-| 02 | [Fixed point](modules/02_fixed_point/) | Q-format, 6 dB/bit, coefficient bits, overflow, **export test vectors** | Jupyter | 25 min |
-| — | *break* | | | 10 min |
-| 03 | [FIR in Verilog](modules/03_fir_rtl/README.md) | write a direct-form FIR, simulate, **match Python bit-for-bit** | Icarus, GTKWave | 45 min |
-| 04 | [Synthesis & architecture](modules/04_synthesis/README.md) | synthesize to **sky130** cells; direct vs **transposed** vs **pipelined** | Yosys + ABC | 30 min |
-| — | *break* | | | 10 min |
-| 05 | [CMOS circuits](modules/05_cmos_circuits/README.md) | inverter delay, ripple-carry adder, **switched-capacitor IIR filter** | xschem, ngspice | 40 min |
-| — | wrap-up & Q/A | | | 5 min |
+| 00 | [Setup](modules/00_setup/README.md) | start the container, run the smoke test | Docker | 10 |
+| 01 | [NumPy + signal processing](modules/01_numpy_and_dsp/README.md) | arrays, sampling, convolution, spectra, filters, fixed point: the only notebook | Jupyter | 45 |
+| 02 | [Low/high/band-pass filters](modules/02_analog_filters/README.md) | simulate RC filters with ideal parts, then with **sky130** poly resistors and MIM capacitors | xschem, ngspice | 35 |
+| — | *break* | | | 10 |
+| 03 | [**The MAC unit**](modules/03_mac_rtl/README.md) | write a multiplier and a MAC, pipeline it, compare speed and area | Icarus, GTKWave, Yosys | 40 |
+| 04 | [A small DSP unit](modules/04_dsp_unit/README.md) | run the same three filters digitally on that one MAC | Icarus, GTKWave | 20 |
+| 05 | [RTL to GDS](modules/05_rtl_to_gds/README.md) | explore the finished chip layouts; rebuild them at home | LibreLane, KLayout | 10 |
+| 06 | [Kalman filter](modules/06_kalman/README.md) | see the MAC estimate a noisy value; exercises to take home | Icarus | 10 |
+
+Every digital block is checked **bit by bit** against NumPy, and so are the gates of the finished layouts.
 
 ## Quick start (participants)
 Full instructions for every OS are in **[modules/00_setup](modules/00_setup/README.md)**. In short:
 ```bash
-docker pull segfault610/numpy-to-silicon:latest       # ~1.5 GB, do this BEFORE the workshop
+docker pull segfault610/numpy-to-silicon:latest       # 1.2 GB download, do this BEFORE the workshop
 mkdir -p ~/numpy-to-silicon && cd ~/numpy-to-silicon && mkdir -p work
 docker run -it --rm -p 127.0.0.1:8888:8888 -p 127.0.0.1:6080:6080 \
        -v "$PWD/work:/home/student/work" segfault610/numpy-to-silicon:latest
 ```
-Then open **JupyterLab → http://localhost:8888** and the **desktop (xschem/GTKWave) → http://localhost:6080/vnc.html?autoconnect=1&resize=remote**.
+Then open **JupyterLab → http://localhost:8888** and the **desktop (xschem, GTKWave, KLayout) → http://localhost:6080/vnc.html?autoconnect=1&resize=remote**.
 
 ## Fell behind? Every step has a catch-up
-* Notebooks: `%load solutions/<exercise>.py` inside a cell
-* Module 03: `make SRC=solutions` uses the reference FIR
-* Module 04: `make compare PIPE=solutions` uses the reference pipelined FIR
-* Module 05: all schematics are complete; `make all` runs them without the GUI
-* Module 02 skipped? Default test vectors are already in `modules/03_fir_rtl/vectors/`
+* Module 01: click *Solution* below the exercise
+* Module 02: the schematics are complete; `make all` runs them without the GUI
+* Module 03: `make all SRC=solutions` uses the finished multiplier and MAC
+* Modules 04–06 use the finished MAC by default, so they always work
 
 ## Repository layout
 ```
-README.md                 this file (course overview + schedule)
-modules/
-  00_setup/               install + run instructions, troubleshooting
-  01_dsp_fundamentals/    01_dsp_fundamentals.ipynb  + solutions/
-  02_fixed_point/         02_fixed_point.ipynb       + solutions/   (writes ../03_fir_rtl/vectors)
-  03_fir_rtl/             rtl/ (your FIR)  tb/  vectors/  scripts/check.py  solutions/  Makefile
-  04_synthesis/           rtl/ (transposed, pipelined)  scripts/ (ABC, report)  solutions/  Makefile
-  05_cmos_circuits/       a_inverter/  b_ripple_adder/  c_sc_filter/  05_cmos_analysis.ipynb  xschemrc
-common/dsplab/            small Python helpers (fixed point, hex I/O, VCD + ngspice readers)
-scripts/                  run.sh / run.ps1 (start container), smoke_test.sh (inside container)
-docker/                   Dockerfile, entrypoint, build.sh, fetch_pdk.sh   (instructors)
-instructor/               run-of-show, Meet tips, build & release notes, schematic generator
+modules/            the 3-hour course, one folder per module, each with a README and a Makefile
+extras/             take-home material: longer notebooks with sliders, parallel FIR filters, CMOS circuits
+common/dsplab/      small Python helpers (fixed point, hex files, filter design, ngspice reader)
+scripts/            run.sh / run.ps1 (start the container), smoke_test.sh (inside the container)
+docker/             Dockerfile, entrypoint, build.sh, fetch_pdk.sh   (instructors)
+instructor/         run of show, build and release notes, schematic generators
 ```
-Everything runs on open-source tools: Python/NumPy/SciPy, Icarus Verilog, Verilator, Yosys/ABC, GTKWave, xschem, ngspice and the SkyWater **sky130** open PDK.
+Everything is open source: NumPy, Icarus Verilog, Verilator, Yosys, GTKWave, xschem, ngspice, LibreLane (OpenROAD, Magic, KLayout, Netgen) and the SkyWater **sky130** PDK.

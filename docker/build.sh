@@ -8,7 +8,7 @@ TAG="${TAG:-$(date +%Y.%m)}"
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 
 [ -d "$ROOT/docker/.pdk/sky130A" ] || "$ROOT/docker/fetch_pdk.sh"
-docker build -f "$ROOT/docker/Dockerfile" -t "$REPO:$TAG" -t "$REPO:latest" "$ROOT"
+docker build --build-arg VERSION="$TAG" -f "$ROOT/docker/Dockerfile" -t "$REPO:$TAG" -t "$REPO:latest" "$ROOT"
 docker images "$REPO"
 
 if [ "${1:-}" = "--push" ]; then

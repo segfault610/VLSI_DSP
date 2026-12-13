@@ -17,7 +17,12 @@ EXTRA=()
 # folder owned by root (created by Docker, Docker Desktop, rootless docker/podman): run as root
 if [ "$uid" = "0" ] || ! "${RUN_AS[@]}" test -w "$WORK"; then RUN_AS=(); EXTRA=(--allow-root); fi
 
-# 2. first start: copy the course material into the (persistent) work folder
+# 2. first start: copy the course material into the (persistent) work folder.
+#    A copy from another image version is moved aside, never deleted.
+if [ -d "$COURSE" ] && ! cmp -s /opt/course/VERSION "$COURSE/VERSION"; then
+    OLD="$COURSE-old-$(date +%Y%m%d-%H%M%S)"
+    mv "$COURSE" "$OLD" && echo "new course version: your previous files are in work/$(basename "$OLD")"
+fi
 if [ ! -d "$COURSE" ]; then
     cp -r /opt/course "$COURSE"
     [ ${#RUN_AS[@]} -gt 0 ] && chown -R student:student "$COURSE"

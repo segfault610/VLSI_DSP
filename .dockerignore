@@ -7,3 +7,6 @@ work
 *.vcd
 *.vvp
 *.log
+**/designs/runs
+sps_env
+instructor

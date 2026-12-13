@@ -1,7 +1,8 @@
 # ============================================================================
 #  "NumPy to Silicon" - IEEE SPS VLSI-DSP workshop image
 #  Tools : Python/Jupyter (numpy, scipy, matplotlib), Icarus Verilog, Verilator,
-#          Yosys(+ABC), GTKWave, xschem, ngspice, sky130 PDK subset
+#          Yosys(+ABC), GTKWave, xschem, ngspice, sky130 PDK subset,
+#          LibreLane (OpenROAD, Magic, KLayout, Netgen) for RTL -> GDS
 #  UI    : JupyterLab  -> http://localhost:8888
 #          Desktop     -> http://localhost:6080  (noVNC: xschem, GTKWave, ngspice plots)
 #  Build : docker/build.sh            (see instructor/README.md)
@@ -16,7 +17,16 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && git clone --depth 1 --branch ${XSCHEM_VERSION} https://github.com/StefanSchippers/xschem.git /src \
     && cd /src && ./configure --prefix=/opt/xschem && make -j"$(nproc)" && make install
 
-# ---- stage 2: the workshop image ---------------------------------------------
+# ---- stage 2: LibreLane's own tool bundle, without the compilers it was built with (-3 GB) --
+FROM ghcr.io/librelane/librelane:3.0.16 AS librelane
+RUN cd /nix/store && rm -rf *-clang-18.1.8* *-clang-21.1.2* *-llvm-18.1.8* *-llvm-21.1.2* \
+        *-compiler-rt-libc-* *-gcc-14.3.0 *-cmake-4* *-source *-doc
+# one small wrapper per tool: the bundle's PATH stays private, so it cannot clash with the tools below
+RUN mkdir /wrap && for t in librelane openroad sta magic klayout netgen; do \
+        printf '#!/bin/sh\nexport PATH="%s:$PATH" NIX_PYTHONPATH="%s"\nexec %s "$@"\n' \
+               "$PATH" "$NIX_PYTHONPATH" "$(command -v $t)" > /wrap/$t; chmod 755 /wrap/$t; done
+
+# ---- stage 3: the workshop image ---------------------------------------------
 FROM ubuntu:24.04
 
 ARG DEBIAN_FRONTEND=noninteractive
@@ -34,10 +44,12 @@ RUN python3 -m venv /opt/venv \
     && /opt/venv/bin/pip install --no-cache-dir --upgrade pip \
     && /opt/venv/bin/pip install --no-cache-dir -r /tmp/requirements.txt \
     && rm /tmp/requirements.txt
-ENV PATH=/opt/venv/bin:/opt/xschem/bin:$PATH
+ENV PATH=/opt/venv/bin:/opt/xschem/bin:/opt/librelane/bin:$PATH
 COPY --from=xschem-build /opt/xschem /opt/xschem
+COPY --from=librelane /nix/store /nix/store
+COPY --from=librelane /wrap /opt/librelane/bin
 
-# ---- sky130 PDK subset (prepared by docker/fetch_pdk.sh, ~80 MB) ------------
+# ---- sky130 PDK subset (prepared by docker/fetch_pdk.sh, ~165 MB) -----------
 COPY docker/.pdk/sky130A /opt/pdk/sky130A
 ENV PDK_ROOT=/opt/pdk PDK=sky130A
 
@@ -45,14 +57,16 @@ ENV PDK_ROOT=/opt/pdk PDK=sky130A
 RUN usermod -l student -d /home/student -m ubuntu && groupmod -n student ubuntu \
     && mkdir -p /home/student/work && chown student:student /home/student/work
 COPY --chown=student:student docker/home/ /home/student/
-COPY --chown=student:student modules/05_cmos_circuits/spiceinit /home/student/.spiceinit
+COPY --chown=student:student modules/02_analog_filters/spiceinit /home/student/.spiceinit
 
 # ---- course material (copied into the mounted work folder on first start) --
 COPY README.md /opt/course/README.md
 COPY common  /opt/course/common
 COPY modules /opt/course/modules
+COPY extras  /opt/course/extras
 COPY scripts/smoke_test.sh /opt/course/scripts/smoke_test.sh
-RUN find /opt/course -name '__pycache__' -prune -exec rm -rf {} + ; chmod -R a+rX /opt/course
+ARG VERSION=dev
+RUN echo "$VERSION" > /opt/course/VERSION; chmod -R a+rX /opt/course
 
 COPY docker/entrypoint.sh /usr/local/bin/entrypoint.sh
 RUN chmod +x /usr/local/bin/entrypoint.sh

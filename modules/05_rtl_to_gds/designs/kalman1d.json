@@ -1,0 +1,21 @@
+{
+  "DESIGN_NAME": "kalman1d",
+  "VERILOG_FILES": [
+    "dir::../../06_kalman/rtl/kalman1d.v",
+    "dir::../../03_mac_rtl/solutions/mac.v",
+    "dir::../../03_mac_rtl/rtl/round_sat.v"
+  ],
+  "CLOCK_PORT": "clk",
+  "CLOCK_PERIOD": 30,
+  "PNR_CORNERS": ["nom_tt_025C_1v80", "nom_ss_100C_1v60"],
+  "RSZ_CORNERS": ["nom_tt_025C_1v80", "max_ss_100C_1v60"],
+  "EXTRA_EXCLUDED_CELLS": ["sky130_fd_sc_hd__clkdlybuf*", "sky130_fd_sc_hd__dlymetal*", "sky130_fd_sc_hd__dlygate*"],
+  "MAX_TRANSITION_CONSTRAINT": 1.5,
+  "DESIGN_REPAIR_MAX_SLEW_PCT": 50,
+  "DESIGN_REPAIR_MAX_CAP_PCT": 40,
+  "GRT_DESIGN_REPAIR_MAX_SLEW_PCT": 40,
+  "GRT_DESIGN_REPAIR_MAX_CAP_PCT": 30,
+  "RUN_POST_GRT_DESIGN_REPAIR": true,
+  "RUN_POST_GRT_RESIZER_TIMING": true,
+  "FP_CORE_UTIL": 50
+}
