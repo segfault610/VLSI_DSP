@@ -31,3 +31,6 @@ work/
 
 # ---- LibreLane run folders ----
 **/designs/runs/
+
+# Chameleon96 tutorials: PDFs, code and builds, kept on this PC only
+fpga_tutorials/
