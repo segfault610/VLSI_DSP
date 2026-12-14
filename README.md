@@ -1,4 +1,4 @@
-# NumPy to Silicon 🔬 → 🧮 → ⚡
+# NumPy to Silicon
 **An IEEE SPS hands-on workshop on VLSI for DSP** · 3 hours · bring a laptop with Docker
 
 Start with filters in NumPy, draw them as circuits, build a MAC unit in Verilog, and turn it into a chip layout:
