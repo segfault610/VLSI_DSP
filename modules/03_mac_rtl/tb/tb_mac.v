@@ -18,10 +18,16 @@ module tb_mac;
     reg [25:0] stim [0:`NCYC-1];
     reg [43:0] gold [0:`NCYC-1];                           // {acc, y}
     integer n, bad = 0;
+`ifndef VCD
+`define VCD "build/mac.vcd"
+`endif
+`ifndef DUMP_DEPTH
+`define DUMP_DEPTH 0
+`endif
     initial begin
         $readmemh("build/stim.hex", stim);
         $readmemh("build/golden.hex", gold);
-        $dumpfile("build/mac.vcd"); $dumpvars(0, tb_mac);
+        $dumpfile(`VCD); $dumpvars(`DUMP_DEPTH, tb_mac);
         repeat (3) @(posedge clk);
         @(negedge clk) rst = 0;
         for (n = 0; n < `NCYC + `LAT; n = n + 1) begin     // drive and check on negedge: no races

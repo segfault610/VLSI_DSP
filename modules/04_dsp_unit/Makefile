@@ -18,6 +18,7 @@ plot:
 	@python3 scripts/model.py plot
 
 wave:
+	@test -f build/dsp_unit.vcd || $(MAKE) sim
 	gtkwave build/dsp_unit.vcd tb/dsp_unit.gtkw >/dev/null 2>&1 &
 
 clean:

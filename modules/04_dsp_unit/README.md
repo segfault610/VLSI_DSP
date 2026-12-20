@@ -11,9 +11,10 @@ The same three filters (low-, band-, high-pass) as Module 02a, now implemented *
 cd ~/work/numpy-to-silicon/modules/04_dsp_unit
 make sim            # NumPy designs the filters -> rtl/coeffs.vh; simulate; compare bit by bit
 make plot           # then open build/spectrum.png
-make wave           # GTKWave: watch k count and acc grow
+make wave           # GTKWave (desktop tab): watch mode, k count, acc grow, and x_in/y_out waveforms
 make sim MAC=rtl    # with YOUR mac.v from Module 03
 ```
+*(You can also right-click anywhere on the Desktop tab → **03–05 Digital Waveforms — GTKWave → 04 DSP Unit**.)*
 
 ## Read `rtl/dsp_unit.v` (10 min)
 It has four parts, and you already know the important one:

@@ -1,0 +1,28 @@
+[dumpfile] "build/kalman1d_gls.vcd"
+[timestart] 0
+[size] 1500 800
+*-17.000000 0
+@28
+tb_kalman.clk
+@28
+tb_kalman.rst
+@28
+tb_kalman.in_valid
+@28
+tb_kalman.ready
+@28
+tb_kalman.out_valid
+@24
+tb_kalman.k[14:0]
+@88420
+tb_kalman.z[11:0]
+@20000
+-
+-
+-
+@88420
+tb_kalman.x[15:0]
+@20000
+-
+-
+-

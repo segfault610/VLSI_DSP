@@ -1,0 +1,12 @@
+# Clean GTKWave defaults for the VLSI-DSP noVNC desktop
+splash_disable on
+initial_window_x 1480
+initial_window_y 820
+initial_window_xpos 40
+initial_window_ypos 20
+enable_horiz_grid yes
+enable_vert_baseline yes
+use_roundcaps yes
+fontname_signals Monospace 10
+fontname_waves Monospace 10
+fontname_logfile Monospace 10

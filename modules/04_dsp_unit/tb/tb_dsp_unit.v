@@ -14,10 +14,16 @@ module tb_dsp_unit;
     reg [11:0] x [0:N-1];
     reg [11:0] gold [0:3*N-1];
     integer m, n, fo, bad, cyc;
+`ifndef VCD
+`define VCD "build/dsp_unit.vcd"
+`endif
+`ifndef DUMP_DEPTH
+`define DUMP_DEPTH 0
+`endif
     initial begin
         $readmemh("build/x.hex", x);
         $readmemh("build/golden.hex", gold);
-        $dumpfile("build/dsp_unit.vcd"); $dumpvars(0, tb_dsp_unit);
+        $dumpfile(`VCD); $dumpvars(`DUMP_DEPTH, tb_dsp_unit);
         fo = $fopen("build/y_rtl.hex", "w");
         for (m = 0; m < 3; m = m + 1) begin
             @(negedge clk) rst = 1;                     // clear the sample memory between modes

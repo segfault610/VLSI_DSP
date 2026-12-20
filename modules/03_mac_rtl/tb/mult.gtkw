@@ -1,0 +1,14 @@
+[dumpfile] "build/mult.vcd"
+[timestart] 0
+[size] 1500 800
+*-15.000000 0
+@420
+tb_mult.a[7:0]
+@420
+tb_mult.b[7:0]
+@420
+tb_mult.p[15:0]
+@420
+tb_mult.expected[15:0]
+@28
+tb_mult.err

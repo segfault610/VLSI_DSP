@@ -17,10 +17,16 @@ module tb_kalman;
     reg [3:0]  fresh [0:`NZ-1];                         // 1 = first sample of a run: reset first
     reg [31:0] gold [0:`NZ-1];
     integer n, fo, bad = 0, cyc;
+`ifndef VCD
+`define VCD "build/kalman.vcd"
+`endif
+`ifndef DUMP_DEPTH
+`define DUMP_DEPTH 0
+`endif
     initial begin
         $readmemh("build/z.hex", zm);       $readmemh("build/qr.hex", qr);
         $readmemh("build/new.hex", fresh);  $readmemh("build/golden.hex", gold);
-        $dumpfile("build/kalman.vcd"); $dumpvars(0, tb_kalman);
+        $dumpfile(`VCD); $dumpvars(`DUMP_DEPTH, tb_kalman);
         fo = $fopen("build/xk_rtl.hex", "w");
         @(negedge clk);
         for (n = 0; n < `NZ; n = n + 1) begin

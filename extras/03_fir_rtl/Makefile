@@ -22,6 +22,7 @@ check:
 	python3 scripts/check.py
 
 wave:
+	@test -f $(BUILD)/fir.vcd || $(MAKE) sim
 	gtkwave $(BUILD)/fir.vcd tb/fir.gtkw >/dev/null 2>&1 &
 
 lint:

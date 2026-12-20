@@ -1,0 +1,36 @@
+[dumpfile] "build/mac_pipe.vcd"
+[timestart] 0
+[size] 1500 800
+*-17.000000 0
+@28
+tb_mac.clk
+@28
+tb_mac.rst
+@28
+tb_mac.en
+@28
+tb_mac.start
+@420
+tb_mac.a[11:0]
+@420
+tb_mac.b[11:0]
+@200
+-Stage 1 -> Stage 2 Pipeline Registers
+@28
+tb_mac.dut.en_r
+@28
+tb_mac.dut.start_r
+@420
+tb_mac.dut.p_r[23:0]
+@200
+-Stage 2 Accumulator & Output
+@420
+tb_mac.acc[31:0]
+@420
+tb_mac.y[11:0]
+@88420
+tb_mac.y[11:0]
+@20000
+-
+-
+-

@@ -65,12 +65,13 @@ STEP 5: Run the Quick 1-Minute Verification Check (Inside JupyterLab)
     # Module 01: double-click modules/01_numpy_and_dsp/01_numpy_and_dsp.ipynb
     # Module 02 (Analog/Mixed-Signal sky130: RC, S/H, Mixer, DAC, ADC):
     cd ~/work/numpy-to-silicon/modules/02_analog_mixed_signal && make all
-    # Module 03 (Verilog Multiplier & MAC):
-    cd ~/work/numpy-to-silicon/modules/03_mac_rtl && make all SRC=solutions
-    # Module 04 (3-mode Digital FIR Filter on 1 MAC):
-    cd ~/work/numpy-to-silicon/modules/04_dsp_unit && make sim plot
-    # Module 05 (sky130 Silicon Chip Layouts & Gate-Level Sim):
-    cd ~/work/numpy-to-silicon/modules/05_rtl_to_gds && make report && make gls
+    # Module 03 (Verilog Multiplier & MAC + GTKWave waveforms on Desktop tab):
+    cd ~/work/numpy-to-silicon/modules/03_mac_rtl && make all SRC=solutions && make wave
+    #   (also try: make wave-mult, make wave-pipe — or right-click Desktop tab!)
+    # Module 04 (3-mode Digital FIR Filter on 1 MAC + GTKWave):
+    cd ~/work/numpy-to-silicon/modules/04_dsp_unit && make sim plot && make wave
+    # Module 05 (sky130 Silicon Chip Layouts, Gate-Level Sim & GTKWave):
+    cd ~/work/numpy-to-silicon/modules/05_rtl_to_gds && make report && make gls && make wave DESIGN=dsp_unit
 
 ------------------------------------------------------------------------
 TROUBLESHOOTING (Windows)
@@ -82,5 +83,5 @@ TROUBLESHOOTING (Windows)
   * Want to check your image version without opening a browser?
       -> Run in PowerShell:
          docker run --rm segfault610/numpy-to-silicon:latest cat /opt/course/VERSION
-      -> Expected output:  2026.12-v2
+      -> Expected output:  2026.12-v3
 ========================================================================

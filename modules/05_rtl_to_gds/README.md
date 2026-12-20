@@ -9,6 +9,7 @@ cd ~/work/numpy-to-silicon/modules/05_rtl_to_gds
 make report                  # size, speed, checks
 make view DESIGN=dsp_unit    # KLayout on the desktop tab (also: mac, kalman1d)
 make gls                     # simulate the GATES of the layouts: still equal to NumPy?
+make wave DESIGN=dsp_unit    # GTKWave on the desktop tab: inspect post-layout gate-level waveforms (also: mac, kalman1d)
 ```
 | design | cells | die µm | clock | checks |
 |---|---|---|---|---|

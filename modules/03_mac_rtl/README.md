@@ -24,6 +24,7 @@ Multiply on paper, in binary: one row per bit of `b`. A row is `a` if the bit is
 So the row of the top bit must be **subtracted**.
 
 **✍ TODO 1** in `rtl/mult_array.v`: add that last row. Then run `make mult`. It tests all 65 536 pairs of 8-bit numbers. Before your change exactly the negative `b` are wrong.
+Inspect the signed corner cases (`a`, `b`, `p`, `expected`, `err`) in GTKWave with `make wave-mult` (or right-click Desktop → **03–05 Digital Waveforms — GTKWave**).
 
 ## Step 2 — Accumulate (10 min)
 ```
@@ -42,7 +43,7 @@ So the row of the top bit must be **subtracted**.
 **How wide is `acc`?** 12 × 12 bits give 24. Adding up to 256 products needs log₂ 256 = 8 **guard bits** more: 32 bits.
 
 **✍ TODO 2** in `rtl/mac.v`: one line. Then run `make mac`. The test includes the worst case, 256 × (−2048 · −2048).
-Look at it with `make wave` (desktop tab).
+Inspect the waveforms in GTKWave with `make wave` (desktop tab — shows `clk`, `en`, `start`, `a`, `b`, `acc`, and rounded output `y`).
 
 <details><summary><b>Both solutions</b></summary>
 
@@ -56,6 +57,7 @@ else if (en) acc <= start ? p : acc + p;        // TODO 2
 The clock can only be as fast as the **longest path between two registers**. In `mac.v` that path is multiplier + adder. `rtl/mac_pipe.v` puts a register between them. `en` and `start` need the same delay, otherwise they would arrive with the wrong product.
 ```bash
 make pipe           # same results, one cycle later
+make wave-pipe      # GTKWave: see the pipeline registers (p_r, en_r, start_r)
 make synth          # sky130 gates: about 20 s
 ```
 | design | cells | FFs | area µm² | delay ps | fmax MHz | latency |

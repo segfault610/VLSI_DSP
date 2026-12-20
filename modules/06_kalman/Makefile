@@ -18,6 +18,7 @@ plot:
 	@python3 scripts/model.py plot
 
 wave:
+	@test -f build/kalman.vcd || $(MAKE) sim
 	gtkwave build/kalman.vcd tb/kalman.gtkw >/dev/null 2>&1 &
 
 clean:

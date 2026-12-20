@@ -17,7 +17,7 @@ Look at the third line: it is the **digital RC low-pass** of notebook section B1
 ```bash
 cd ~/work/numpy-to-silicon/modules/06_kalman
 make sim plot       # 980 samples, bit by bit against NumPy; then open build/kalman.png
-make wave
+make wave           # GTKWave (desktop tab): watch state, gain k settle, noisy z vs. estimate x
 ```
 With the default settings the error falls from 0.151 (sensor) to 0.027 (Kalman), measured over steps 20–200.
 
