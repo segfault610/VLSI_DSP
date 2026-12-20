@@ -34,3 +34,9 @@ work/
 
 # Chameleon96 tutorials: PDFs, code and builds, kept on this PC only
 fpga_tutorials/
+
+# ---- local slide deck, textbook figures, PDFs/papers & local venv ----
+slides/
+dsp1.jpg
+*.pdf
+sps_env/

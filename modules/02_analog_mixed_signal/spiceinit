@@ -1,0 +1,4 @@
+* ngspice settings for sky130 models (copied to simulations/.spiceinit by xschemrc / Makefile)
+set ngbehavior=hsa
+set ng_nomodcheck
+set num_threads=4

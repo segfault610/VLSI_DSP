@@ -57,7 +57,7 @@ ENV PDK_ROOT=/opt/pdk PDK=sky130A
 RUN usermod -l student -d /home/student -m ubuntu && groupmod -n student ubuntu \
     && mkdir -p /home/student/work && chown student:student /home/student/work
 COPY --chown=student:student docker/home/ /home/student/
-COPY --chown=student:student modules/02_analog_filters/spiceinit /home/student/.spiceinit
+COPY --chown=student:student modules/02_analog_mixed_signal/spiceinit /home/student/.spiceinit
 
 # ---- course material (copied into the mounted work folder on first start) --
 COPY README.md /opt/course/README.md

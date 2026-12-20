@@ -1,5 +1,5 @@
-# Module 03 — The MAC unit in Verilog  ⏱ 40 min
-`acc = acc + a*b` is the heart of every filter, FFT, Kalman filter and neural network. Here you build it in four steps and test each one against NumPy.
+# Module 03 — Multipliers & MAC for Convolution in Verilog  ⏱ 25 min
+`acc = acc + a*b` is the digital hardware kernel of **discrete-time convolution** ($y[n] = \sum_k h[k]\,x[n-k]$), FIR filters, FFTs, and neural networks. Here you build it in Verilog in four steps and verify every step bit-for-bit against NumPy.
 
 ```
 rtl/mult_array.v    step 1   TODO 1: a signed multiplier from AND gates and adders

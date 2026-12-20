@@ -30,10 +30,10 @@ if [ ! -d "$COURSE" ]; then
 fi
 
 # 3. any explicit command (e.g. `docker run ... bash`) bypasses the services
+export HOME=/home/student
 if [ $# -gt 0 ]; then exec "${RUN_AS[@]}" "$@"; fi
 
 # 4. desktop: Xvfb + fluxbox + x11vnc + noVNC on :6080
-export HOME=/home/student
 "${RUN_AS[@]}" bash -c '
   Xvfb :1 -screen 0 1600x900x24 -nolisten tcp >/tmp/xvfb.log 2>&1 &
   sleep 1

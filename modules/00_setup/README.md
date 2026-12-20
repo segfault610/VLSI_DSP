@@ -47,7 +47,7 @@ In JupyterLab: *File → New → Terminal*, then:
 ```bash
 bash ~/work/numpy-to-silicon/scripts/smoke_test.sh
 ```
-You should see **"All 20 checks passed"** (takes about 1 minute). If not, post the output in the workshop chat.
+You should see **"All 21 checks passed"** (takes about 1 minute). If not, post the output in the workshop chat.
 
 ## Stop / restart
 * Stop: `Ctrl+C` in the terminal where you ran `docker run` (or `docker stop numpy-to-silicon`).

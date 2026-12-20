@@ -1,63 +1,43 @@
-# Instructor notes — NumPy to Silicon
+# Instructor Notes — VLSI for Digital Signal Processing (1.5–2 Hours)
 
-## Before the event
+Target audience: **Sophomores in Electronics & Communication Engineering (ECE) and VLSI Design & Technology**.
+
+## Before the Event
 | when | what |
 |---|---|
-| T-7 days | `docker/build.sh --push` → share `docker pull segfault610/numpy-to-silicon:latest` + link to `modules/00_setup/README.md` |
-| T-7 days | Form: "paste the last line of `smoke_test.sh`". Chase anyone without *All 20 checks passed*. |
-| T-2 days | Dry run of the whole session **inside the container** (numbers below come from the container's Yosys 0.33; a newer local Yosys gives slightly different values). |
-| T-1 day | Recruit 2–3 TAs (seniors who did the dry run) for Meet breakout rooms. |
-| T-0 | Start your container 15 min early; open JupyterLab + desktop tabs; increase browser zoom to 125 %. |
+| T-7 days | `docker/build.sh --push` → share `docker pull segfault610/numpy-to-silicon:latest` + `modules/00_setup/README.md` (emphasize Windows PowerShell + WSL2 Docker Desktop). |
+| T-7 days | Pre-check form: ask students to paste the last line of `smoke_test.sh` (*All 21 checks passed*). |
+| T-2 days | Dry run the entire 1.5–2 hr session **inside the container** and open `slides/VLSI_DSP_Course.pptx`. |
+| T-0 | Start your container 15 min early; open JupyterLab (`:8888`), Desktop (`:6080`), and slides; set browser zoom to 125%. |
 
-## Run of show (3 h)
-| clock | min | module | instructor does | participants do |
+## Run of Show (1 hr 50 min — fits cleanly in 1.5–2 hours)
+| clock | min | module | instructor does | students do |
 |---|---|---|---|---|
-| 0:00 | 10 | **00 setup** | show the course map (README); everyone has 2 tabs open | smoke test (should be done at home) |
-| 0:10 | 45 | **01 NumPy + DSP** | 15 min Part A, 30 min Part B; stop at **A7** (dot product = MAC), **B10** (RC), **B13** (three filters, same hardware) | run cells, Ex A, B2; B14 if time |
-| 0:55 | 35 | **02 RC filters** | open the low-pass, name R and C, Netlist + Simulate; ask *why is sky130 21 % lower?* | fix the resistor length, try corners `ll`/`hh`, then high- and band-pass |
-| 1:30 | 10 | break | | |
-| 1:40 | 40 | **03 MAC** | step 1 on paper first (−5 × 3); show the FAIL, then live-code TODO 1 and 2; `make synth` table | TODO 1 + 2, waveform, discuss pipelining |
-| 2:20 | 20 | **04 DSP unit** | read `dsp_unit.v` top-down; `make plot` next to the plot of Module 02 | `make sim plot`, change a filter |
-| 2:40 | 10 | **05 GDS** | KLayout on `dsp_unit`: cell rows, power, pins; `make report`, `make gls` | zoom around; rebuild at home |
-| 2:50 | 10 | **06 Kalman** | compare `x + K(z-x)` with notebook B11; `make sim plot` | take-home exercises |
+| 0:00 | 5–10 | **00 Setup & Big Picture** | Show mixed-signal DSP chain (Baker Fig. 2.1); verify both browser tabs open | Run `smoke_test.sh` (ideally done before class) |
+| 0:10 | 25 | **01 Python DSP Foundations** | Walk `01_numpy_and_dsp.ipynb`: Part A (MAC/overflow), Part B (sampling/aliasing & mixing), Part C (3-bit quantization/SQNR), Part D (31-tap FIR convolution & Q1.11) | Execute cells top-to-bottom; try cutoff exercise |
+| 0:35 | 30 | **02 AMS Front-End (sky130)** | Open `rc_lowpass.sch` (ideal vs sky130 corners), `sample_hold.sch` (NMOS clipping vs TG), `cmos_mixer.sch` (800 kHz & 1.2 MHz sidebands); 5-min conceptual demo of `r2r_dac_4bit.sch` & `flash_adc_3bit.sch` | Run `make all`, inspect `simulations/*.png` & open 1–2 schematics in xschem |
+| 1:05 | 25 | **03 Multiplier & MAC (Verilog)** | Explain two's-complement partial products (`mult_array.v`) & convolution MAC (`mac.v`); show `FAIL`, live-code TODO 1 & 2, compare `make synth` area/fmax table (`mac` vs `mac_pipe`) | Complete TODO 1 & 2 (or `SRC=solutions`), run `make all`, view GTKWave |
+| 1:30 | 15 | **04 Digital Filters & DSP Unit** | Walk `dsp_unit.v`: folded 1-MAC architecture vs. 31-MAC parallel FIR; run `make sim plot` and compare digital sharpness against Module 02a analog RC curves | Run `make sim plot`, change LPF cutoff in `scripts/model.py` |
+| 1:45 | 10 | **05 RTL-to-GDS Silicon Layout** | Open `mac` and `dsp_unit` GDS in KLayout; show standard-cell rows, power stripes, pins; run `make report` and `make gls` | Inspect layouts in KLayout; rebuild `mac` at home (`make gds DESIGN=mac`) |
 
-There is no slack in this plan. **If you run late, cut in this order:** 06 (show only the plot) → 04 exercise → 02 band-pass loading → notebook B5 and B8. Never cut 03.
+**Running tight on 90 minutes?** Trim in this order: Module 02d–e (show plot only, skip opening schematics) → Module 04 cutoff edit → Module 01 exercise. **Never cut Module 02b–c or Module 03.**
 
-## Expected results (container)
-* Module 02: low-pass 1.59 MHz (ideal), 1.26 MHz (sky130 tt), 1.68 (`ll`), 0.97 (`hh`); L = 13.8 µm gives 1.60 MHz
-* Module 03: `make all SRC=solutions` = 3 × PASS; `mac` 289 MHz, `mac_pipe` 420 MHz (Yosys/ABC estimate, no wires)
-* Module 04: 3 × PASS, 34 cycles per sample
-* Module 05: `mac`, `dsp_unit` at 25 ns and `kalman1d` at 30 ns: all clean in 9 corners
-* Module 06: PASS, rms error 0.151 → 0.027
-* Extras: the numbers are in the READMEs of the folders
+## Expected Verified Numbers (inside Docker container)
+* **Module 02 AMS (`make all`)**:
+  * `rc_lowpass`: 1.59 MHz (ideal), 1.26 MHz (sky130 tt)
+  * `sample_hold`: `vmax_in` = 1.65 V, `vmax_nmos` = 1.19 V (clips near $V_{DD}-V_{THN}$), `vmax_tg` = 1.65 V (rail-to-rail)
+  * `cmos_mixer`: clean sidebands at $f_{LO} - f_{in} = 0.8\text{ MHz}$ and $f_{LO} + f_{in} = 1.2\text{ MHz}$
+  * `r2r_dac_4bit`: code 0 = 0.000 V, code 8 = 0.898 V, code 15 = 1.687 V
+  * `flash_adc_3bit`: mid-rail tap `vr4` = 0.900 V, quantization error bounded by 225 mV (1 LSB)
+* **Module 03 MAC**: `make all SRC=solutions` = 3 × PASS; `mac` ~289 MHz, `mac_pipe` ~420 MHz (Yosys/ABC)
+* **Module 04 DSP Unit**: 3 × PASS (LPF, BPF, HPF), 34 clock cycles/sample
+* **Module 05 RTL-to-GDS**: `mac` (1586 cells, 157×168 µm), `dsp_unit` (4092 cells, 259×270 µm), `kalman1d` (3885 cells, 250×261 µm) — all 9 corners clean, 5 × PASS in `make gls`
 
-## Google Meet tips
-* Share the **browser window** (not the full screen); 125–150 % zoom; JupyterLab *Settings → Theme → JupyterLab Light* reads better after compression.
-* Paste every command into the chat as well. The module READMEs hold all commands, so you can just copy them from there.
-* Use breakout rooms with one TA each during the hands-on blocks (02, 03, 04); call everyone back with a 1-minute warning.
-* Record the session. Ask participants to keep their `work/` folder; it holds their solutions.
-
-## Common participant problems
-| problem | fix |
-|---|---|
-| port 8888 busy (local Jupyter) | `-p 127.0.0.1:9999:8888` |
-| xschem shows empty symbols / "PDK_ROOT" warnings | xschem was started outside `modules/02_analog_filters` → `cd` there first |
-| `make mac` fails in every cycle | TODO 2 not done (acc stays 0) |
-| Apple Silicon slowness | Rosetta on; notebooks are fine, synthesis takes ~10 s instead of 4 s |
-| someone edited files beyond repair | `rm -rf work/numpy-to-silicon` → restart container → fresh copy |
-
-## Building / releasing the image
+## Rebuilding the Course Docker Image
 ```bash
-docker/fetch_pdk.sh              # once: copies ~165 MB of sky130A from ~/.ciel (or downloads with ciel)
-docker/build.sh                  # build segfault610/numpy-to-silicon:<yyyy.mm> + :latest
-docker/build.sh --push           # build + push (docker login first)
-TAG=2026.11-1 docker/build.sh --push    # re-release after fixes
+docker/fetch_pdk.sh              # once: populates docker/.pdk/sky130A (~165 MB)
+docker/build.sh                  # builds segfault610/numpy-to-silicon:<yyyy.mm> + :latest
+docker/build.sh --push           # builds and pushes to Docker Hub
 ```
-Test a release like a participant: in an empty folder `mkdir work && ../scripts/run.sh`, then run the smoke test.
-The image bakes in the course files at build time; participants get updates by pulling a new image. On the next start their old folder is renamed to `numpy-to-silicon-old-<date>`, so nothing is lost.
-
-## Editing material
-* **Notebooks** are stored *without outputs*. Before committing: *Kernel → Restart & Clear Outputs*.
-* **Schematics** are generated by `instructor/tools/gen_filters.py` (Module 02) and `gen_m5.py` (extras/05) (uses `schgen.py`). Edit and re-run it, or edit in xschem and save (then stop using the generator for that file).
-* **FIR size** (taps / bits) comes from `extras/03_fir_rtl/vectors/fir_coeffs.vh`; regenerate with notebook 02 or `make -C extras/03_fir_rtl vectors`. (GTKWave's `tb/fir.gtkw` assumes 12/27-bit signals.)
-* **Layouts**: `cd modules/05_rtl_to_gds`, run `make gds DESIGN=...` for all three designs inside the container, then `make save` copies GDS, netlist, metrics and pictures to `gds/`. Do this after every change to the RTL of Modules 03, 04 or 06; `make gls` then proves that the layouts still match NumPy.
+Regenerating Module 02 schematics: `python3 instructor/tools/gen_ams.py`.
+Regenerating the slide deck (local `slides/` folder, gitignored): `python3 slides/build_slides.py`.

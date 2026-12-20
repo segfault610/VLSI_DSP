@@ -1,19 +1,25 @@
-[begin] (NumPy to Silicon)
-  [exec] (Terminal)        {xterm -e bash -c "cd ~/work/numpy-to-silicon; exec bash"}
-  [exec] (xschem: 02 RC low-pass)   {bash -c "cd ~/work/numpy-to-silicon/modules/02_analog_filters && xschem rc_lowpass.sch"}
-  [exec] (xschem: 02 RC high-pass)  {bash -c "cd ~/work/numpy-to-silicon/modules/02_analog_filters && xschem rc_highpass.sch"}
-  [exec] (xschem: 02 RC band-pass)  {bash -c "cd ~/work/numpy-to-silicon/modules/02_analog_filters && xschem rc_bandpass.sch"}
-  [exec] (GTKWave: 03 MAC)          {bash -c "cd ~/work/numpy-to-silicon/modules/03_mac_rtl && make wave"}
-  [exec] (GTKWave: 04 DSP unit)     {bash -c "cd ~/work/numpy-to-silicon/modules/04_dsp_unit && make wave"}
-  [exec] (GTKWave: 06 Kalman)       {bash -c "cd ~/work/numpy-to-silicon/modules/06_kalman && make wave"}
-  [exec] (KLayout: 05 MAC layout)       {bash -c "cd ~/work/numpy-to-silicon/modules/05_rtl_to_gds && make view DESIGN=mac"}
-  [exec] (KLayout: 05 DSP unit layout)  {bash -c "cd ~/work/numpy-to-silicon/modules/05_rtl_to_gds && make view DESIGN=dsp_unit"}
-  [exec] (KLayout: 05 Kalman layout)    {bash -c "cd ~/work/numpy-to-silicon/modules/05_rtl_to_gds && make view DESIGN=kalman1d"}
-  [submenu] (Extras)
-    [exec] (xschem: 5a inverter)      {bash -c "cd ~/work/numpy-to-silicon/extras/05_cmos_circuits && xschem a_inverter/tb_inverter.sch"}
-    [exec] (xschem: 5b ripple adder)  {bash -c "cd ~/work/numpy-to-silicon/extras/05_cmos_circuits && xschem b_ripple_adder/tb_ripple_adder.sch"}
-    [exec] (xschem: 5c SC filter)     {bash -c "cd ~/work/numpy-to-silicon/extras/05_cmos_circuits && xschem c_sc_filter/tb_sc_filter.sch"}
-    [exec] (GTKWave: FIR waveform)    {bash -c "cd ~/work/numpy-to-silicon/extras/03_fir_rtl && gtkwave build/fir.vcd tb/fir.gtkw"}
+[begin] (VLSI DSP — NumPy to Silicon)
+  [exec] (Terminal)                       {xterm -e bash -c "cd ~/work/numpy-to-silicon; exec bash"}
+  [submenu] (02 Analog & Mixed-Signal)
+    [exec] (xschem: 2a RC low-pass AAF)   {bash -c "cd ~/work/numpy-to-silicon/modules/02_analog_mixed_signal && xschem rc_lowpass.sch"}
+    [exec] (xschem: 2a RC high-pass)      {bash -c "cd ~/work/numpy-to-silicon/modules/02_analog_mixed_signal && xschem rc_highpass.sch"}
+    [exec] (xschem: 2a RC band-pass)      {bash -c "cd ~/work/numpy-to-silicon/modules/02_analog_mixed_signal && xschem rc_bandpass.sch"}
+    [exec] (xschem: 2b Sample-and-Hold)   {bash -c "cd ~/work/numpy-to-silicon/modules/02_analog_mixed_signal && xschem sample_hold.sch"}
+    [exec] (xschem: 2c CMOS Mixer)        {bash -c "cd ~/work/numpy-to-silicon/modules/02_analog_mixed_signal && xschem cmos_mixer.sch"}
+    [exec] (xschem: 2d 4-bit R-2R DAC)    {bash -c "cd ~/work/numpy-to-silicon/modules/02_analog_mixed_signal && xschem r2r_dac_4bit.sch"}
+    [exec] (xschem: 2e 3-bit Flash ADC)   {bash -c "cd ~/work/numpy-to-silicon/modules/02_analog_mixed_signal && xschem flash_adc_3bit.sch"}
+  [end]
+  [exec] (GTKWave: 03 MAC)                {bash -c "cd ~/work/numpy-to-silicon/modules/03_mac_rtl && make wave"}
+  [exec] (GTKWave: 04 DSP unit)           {bash -c "cd ~/work/numpy-to-silicon/modules/04_dsp_unit && make wave"}
+  [exec] (KLayout: 05 MAC layout)         {bash -c "cd ~/work/numpy-to-silicon/modules/05_rtl_to_gds && make view DESIGN=mac"}
+  [exec] (KLayout: 05 DSP unit layout)    {bash -c "cd ~/work/numpy-to-silicon/modules/05_rtl_to_gds && make view DESIGN=dsp_unit"}
+  [submenu] (Optional / Take-Home)
+    [exec] (GTKWave: 06 Kalman)           {bash -c "cd ~/work/numpy-to-silicon/modules/06_kalman && make wave"}
+    [exec] (KLayout: 06 Kalman layout)    {bash -c "cd ~/work/numpy-to-silicon/modules/05_rtl_to_gds && make view DESIGN=kalman1d"}
+    [exec] (xschem: 5a inverter)          {bash -c "cd ~/work/numpy-to-silicon/extras/05_cmos_circuits && xschem a_inverter/tb_inverter.sch"}
+    [exec] (xschem: 5b ripple adder)      {bash -c "cd ~/work/numpy-to-silicon/extras/05_cmos_circuits && xschem b_ripple_adder/tb_ripple_adder.sch"}
+    [exec] (xschem: 5c SC filter)         {bash -c "cd ~/work/numpy-to-silicon/extras/05_cmos_circuits && xschem c_sc_filter/tb_sc_filter.sch"}
+    [exec] (GTKWave: parallel FIR)        {bash -c "cd ~/work/numpy-to-silicon/extras/03_fir_rtl && gtkwave build/fir.vcd tb/fir.gtkw"}
   [end]
   [separator]
   [restart] (Restart desktop)

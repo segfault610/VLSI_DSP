@@ -1,0 +1,86 @@
+========================================================================
+  VLSI for Digital Signal Processing — Windows Student Update & Check
+========================================================================
+
+ALREADY PULLED THE DOCKER IMAGE EARLIER?
+You do NOT need to delete or re-download everything!
+Running "docker pull" again only downloads the small updated course
+files (~10 MB, takes a few seconds) and keeps the big 1.2 GB base image.
+Your previous files in "work\numpy-to-silicon" are automatically backed
+up to "work\numpy-to-silicon-old-<date>" — nothing is deleted.
+
+------------------------------------------------------------------------
+STEP 1: Open Docker Desktop (wait until it says "Engine running")
+------------------------------------------------------------------------
+  - Open Docker Desktop from the Windows Start Menu.
+  - Wait until the green "Engine running" bar appears at the bottom left.
+
+------------------------------------------------------------------------
+STEP 2: Open Windows PowerShell and Update the Image
+------------------------------------------------------------------------
+  - Press the Windows key, type "PowerShell", and open Windows PowerShell.
+  - Copy and paste these commands one block at a time and press Enter:
+
+    # 1) Stop any old container if it is still running (ignore if it says "No such container")
+    docker stop numpy-to-silicon 2>$null
+
+    # 2) Download ONLY the small updated layers (~10 MB)
+    docker pull segfault610/numpy-to-silicon:latest
+
+------------------------------------------------------------------------
+STEP 3: Start the Workshop Container
+------------------------------------------------------------------------
+    mkdir $HOME\numpy-to-silicon\work -Force
+    cd $HOME\numpy-to-silicon
+    docker run -it --rm --name numpy-to-silicon `
+      -p 127.0.0.1:8888:8888 -p 127.0.0.1:6080:6080 `
+      -v "${PWD}\work:/home/student/work" `
+      segfault610/numpy-to-silicon:latest
+
+  Leave this PowerShell window open while you work!
+  (When you are completely done, press Ctrl+C here to stop it cleanly.)
+
+------------------------------------------------------------------------
+STEP 4: Open Your Two Browser Tabs
+------------------------------------------------------------------------
+  1) JupyterLab (Notebooks, Code & Terminal):
+     http://localhost:8888
+
+  2) Linux Desktop (xschem, GTKWave, KLayout, ngspice plots):
+     http://localhost:6080/vnc.html?autoconnect=1&resize=remote
+
+------------------------------------------------------------------------
+STEP 5: Run the Quick 1-Minute Verification Check (Inside JupyterLab)
+------------------------------------------------------------------------
+  In the JupyterLab browser tab (http://localhost:8888):
+  Click:  File -> New -> Terminal
+  Then paste this command and press Enter:
+
+    bash ~/work/numpy-to-silicon/scripts/smoke_test.sh
+
+  Wait ~1 minute. At the bottom you should see in green:
+    "All 21 checks passed - you are ready for the workshop!"
+
+  (Optional) Try running individual course demos right away:
+    # Module 01: double-click modules/01_numpy_and_dsp/01_numpy_and_dsp.ipynb
+    # Module 02 (Analog/Mixed-Signal sky130: RC, S/H, Mixer, DAC, ADC):
+    cd ~/work/numpy-to-silicon/modules/02_analog_mixed_signal && make all
+    # Module 03 (Verilog Multiplier & MAC):
+    cd ~/work/numpy-to-silicon/modules/03_mac_rtl && make all SRC=solutions
+    # Module 04 (3-mode Digital FIR Filter on 1 MAC):
+    cd ~/work/numpy-to-silicon/modules/04_dsp_unit && make sim plot
+    # Module 05 (sky130 Silicon Chip Layouts & Gate-Level Sim):
+    cd ~/work/numpy-to-silicon/modules/05_rtl_to_gds && make report && make gls
+
+------------------------------------------------------------------------
+TROUBLESHOOTING (Windows)
+------------------------------------------------------------------------
+  * "docker: command not found" or "cannot connect to Docker daemon":
+      -> Open Docker Desktop and wait until "Engine running" is green.
+  * "port is already allocated" (8888 or 6080):
+      -> An old container is still running. Run:  docker stop numpy-to-silicon
+  * Want to check your image version without opening a browser?
+      -> Run in PowerShell:
+         docker run --rm segfault610/numpy-to-silicon:latest cat /opt/course/VERSION
+      -> Expected output:  2026.12-v2
+========================================================================

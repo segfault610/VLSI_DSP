@@ -1,5 +1,5 @@
-# Module 04 — A small DSP unit: three filters on one MAC  ⏱ 20 min
-The same three filters as in Module 02, now digital: 31 taps, 12 bits, $f_s$ = 48 kHz.
+# Module 04 — Digital Filter Architectures & DSP Unit  ⏱ 15 min
+The same three filters (low-, band-, high-pass) as Module 02a, now implemented **digitally** via convolution: 31 taps, 12-bit Q1.11 samples & coefficients, $f_s$ = 48 kHz, folded onto your single MAC from Module 03.
 
 | `mode` | filter | keeps from 1 + 7 + 16 kHz |
 |---|---|---|
