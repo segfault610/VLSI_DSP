@@ -40,3 +40,8 @@ slides/
 dsp1.jpg
 *.pdf
 sps_env/
+
+DRY_RUN_COMMANDS.txt
+Numpy_to_Silicon_Poster_Brief.docx
+.gitignore
+
